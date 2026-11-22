@@ -130,7 +130,7 @@ $ sudo apt install ncdu
 ![Linux File System Hierachy Standard](./1.png)
 
 ```bash
-# bin 
+# bin
 # bin is short for binary
 # The bin directory stores the binary for commands standers users use regularly.
 $ cd /
@@ -146,10 +146,10 @@ $ which reboot
 # the lib directory is short for library. So the lib directory is shared library files
 
 # usr
-# Unix System Resources. Linux follows most or the Unix standards and this directory name si one of them 
+# Unix System Resources. Linux follows most or the Unix standards and this directory name si one of them
 
 # boot
-# The boot directory contain all the boot loader file to boot up the system including the kernel and the initial ram files that sim link file 
+# The boot directory contain all the boot loader file to boot up the system including the kernel and the initial ram files that sim link file
 
 # cdrom
 # cdrom is a legacy mount point for a cd Rom
@@ -166,4 +166,83 @@ $ cat /etc/passwd
 # home
 
 
+
+# proc
+$ cat /proc/cpuinfo | less
+$ cat /proc/meminfo | less
+$ cat /proc/uptime
+$ uptime
+$ uname -a
+
+# srv
+# srv is for serve or server this directory is used differently by different os some operating systems use this for server services the server services are most likely to be used in the srv directory are samba ftp or nfs an example would be if a server is hosting NFS file .
+
 ```
+
+## Mount a USB Drive
+
+```bash
+# To mount a Drive First Insert a USB
+# Check the memory using lsblk
+$ lsblk
+
+# If you see the different hard drive like /dev/sdb or /dev/sdb1. And if it is mount to any directory then first unmount it
+$ sudo umount /dev/sdb1
+
+# Create a folder for the USB Drive
+$ sudo mkdir sub1gb
+
+# Mount the pen-drive to that folder. Its temporary
+$ sudo mount /dev/sbd1 /sub1gb
+
+# Ok
+# Now give the full permission
+$ sudo umount /dev/sdb1
+
+# Give me user full permission
+$ sudo mount -o uid=badhon,rw /dev/sdb1 /sub1gb
+
+# Give the user and the group full permission
+$ sudo umount -o /dev/sdb1
+$ sudo mount -o uid=badhon,gid=badhon,umask=033 /dev/sdb1 /sub1gb
+
+```
+
+## Mount a USB drive at startup
+
+```bash
+# UUID = Universally Unique Identifier
+
+# Every drive has a unique identifier. just like a fingerprint. also the drive has a unique identifier. Check the UUID. It will work for just one pendrive
+$ ls -l /dev/disk/by-uuid
+$ ls -l /dev/disk/by-uuid | grep sdc1 # PenDrive Mount Location
+# Or
+$ sudo blkid
+$ lsblk -f
+$ sudo blkid /dev/sha1
+
+$ sudo umount -o /dev/sdb1
+$ sudo mount -o uid=badhon,gid=badhon,rw UUID="THe UUID" /sub1gb
+
+
+# Permanent Solution
+# So we want to boot up the pendrive after the boot up or restart because the past solution is temporary. We want permanent solution. We want to mount that partition when we boot up the system to do that. to do that we are going to update the /etc/fstab file
+
+# /etc/fstab
+# fstab = File System Table
+
+# One more thing we need to know before we update the fstab file, That is the file type. We need to know the file type of that partition. To get the partition type for the fstab file.
+$ df -T /dev/sda1
+
+$ sudo cp /etc/fstab /etc/fstab.bak
+
+$ vim /etc/fstab
+UUID=<id>   /usbdriver   vfat defaults   0   0
+
+$ sudo mount -fav
+$ sudo mount -a
+
+$ 
+
+```
+
