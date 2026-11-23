@@ -57,6 +57,7 @@ $ fdisk -l
 # l : Show List type of Disk
 # q : Quite
 # w : Save And Exit
+# v : verify the partiton table
 
 # Create new Partition
 $ fdisk /dev/sdb
