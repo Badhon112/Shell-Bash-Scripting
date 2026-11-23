@@ -91,10 +91,39 @@ $ cat /proc/partitions
 # t = For type Changed
 $ sudo fdisk /dev/sda
 $ n
-$ t 
+$ p
+$ 1
+## Enter Size
+$ p
 # For kernel ReScan
 $ partprobe /dev/sda
 
-# 
+# ==========================================
+# Store the Data into one Specific Partition
+# ==========================================
+
+$ sudo mkdir /data
+
+# we need to format the disk based on the OS
+# mkfs = Make File System (You can't reduce the file System)
+$ sudo mkfs.xfs /dev/sda1
+$ lsblk -f
+$ blkid /dev/sda1
+
+# Mount the directory into a partition
+$ mount /dev/sda1 /data
+
+# Create Some file into the /data folder
+$ cd /data
+$ touch file{1..100}.txt
+
+# Now the file is stored on the Disk. TO check it out
+$ umount /data
+$ ls
 
 ```
+
+Note:
+fdisk=MBR
+gdisk=GPT
+parted=Both
