@@ -47,6 +47,7 @@ $ sudo lvdisplay
 # Make A File System of that LV 
 $ sudo mkfs.ext4 /dev/vg_group/lv_group_1
 
-
+# Attack a new PV in the VG
+$ vgextend vg_group /dev/sdb2
 
 ```
