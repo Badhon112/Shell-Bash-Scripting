@@ -64,7 +64,7 @@ $ lvcreate --size 2G --snapshot --name snapdata1 /dev/vg_0/lv_0
 # It will create a new lvm with the name of snapdata1.
 # /dev/vg_0/snapdata1
 
-# Now we can check to snap shot data 
+# Now we can check to snap shot data
 $ sudo mount /dev/vg_0/snapdata1 /NewSnap
 
 # Restore the Backup
@@ -73,17 +73,60 @@ $ lvconvert --merge /dev/vg_0/snapdata1
 
 # Now we need to deactivate the lvm and activate the LVM
 # Deactivate the LVM
-$ lvchange -an /dev/system/data 
+$ lvchange -an /dev/system/data
 # Activate the LVM
 $ lvchange -ay /dev/system/data
 
-# Then mount the lv 
+# Then mount the lv
 $ mount /dev/system/data /data
 $ du -sh /data
 
-# To remove the snap shot 
+# To remove the snap shot
 $ lvremove /dev/vg_0/snapdata1
 
 # COW - Copy on Write
+
+```
+
+# Restore Removed LVM in Linux
+
+```bash
+# First create a lv
+$ lvcreate --size 5G --name lv_0 vg_0
+
+# Create a ext4 File System
+$ mkfs.ext4 /dev/vg_0/lv_0
+
+# Mount the NewFolder Directory
+$ mkdir -p /NewFolder
+$ mount /dev/vg_0/lv_0 /NewFolder
+$ touch file{1..20}.txt
+
+# Delete The LVM and also the data
+$ umount /NewFolder
+$ lvremove /dev/vg_0/lv_0  # Yes
+$ lvs | lvdisplay | lvscan
+
+# Check the LVM, It was deleted
+
+# Restore the LVM In Linux
+$ cd /etc/lvm/archive
+$ ls -ltrh
+$ ls -ltrh | grep vg_0_File_Name # Mansion the volume group name or the last one that deleted
+
+# For test purpose
+# Vg_Name = Mansion the volume group that are used to create the Deleted LVM
+$ vgcfgrestore VG_Name --test -f /etc/lvm/archive/vg_0_File_Name
+$ vgcfgrestore VG_Name -f /etc/lvm/archive/vg_0_File_Name
+$ lvscan
+
+# lvchange — Changes the attributes or state of a Logical Volume.
+# -a — Controls activation or deactivation.
+# y — Yes, activate.
+
+# Activate the specific Logical Volume
+$ lvchange -ay /dev/vg_0/lv_0
+
+# Note : You need to recover it first as possible
 
 ```
