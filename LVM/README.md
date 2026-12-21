@@ -158,5 +158,3 @@ $ sudo vim /etc/fstab
 
 
 ```
-
-## Session-42 | Create & Manage Swap Space in Linux | Extend Swap Size in RHEL8 Online
