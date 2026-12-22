@@ -13,6 +13,9 @@ $ sudo fdisk /dev/nvme2n1
 # Check Raid  Details
 $ cat /proc/mdstat
 
+# We need to install
+$ sudo dnf install mdadm -y
+
 # Command to config the Raid
 # -C = Create
 # -l = Level

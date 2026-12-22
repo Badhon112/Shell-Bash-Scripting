@@ -29,7 +29,15 @@ $ sudo mdadm --manage /dev/md0 --fail /dev/nvme1n1p1
 $ sudo mdadm /dev/md0 --remove /dev/nvme1n1p1
 
 # Add the New Disk
-$ sudo mdadm /dev/md0 --add /dev/ nvme3n1p1
+$ sudo mdadm /dev/md0 --add /dev/nvme3n1p1
 
 
+```
+
+## Raid 1 Question
+
+```bash
+# Create 3 disk
+$ lsblk
+$ 
 ```
